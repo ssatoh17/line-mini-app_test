@@ -35,6 +35,23 @@ npm run lint     # ESLint
 
 開発中にスマートフォンのLINEアプリで確認する場合は、ViteのローカルURLをHTTPSで外部公開できるトンネルに通し、そのURLをEndpoint URLに設定してください。
 
+### ngrokで開発確認する場合
+
+このリポジトリのVite設定では、ngrokの無料ドメイン（`*.ngrok-free.app`）からのアクセスを許可しています。設定変更後はViteの再起動が必要です。
+
+```bash
+npm run dev
+ngrok http 5173
+```
+
+ngrokが発行したHTTPS URLを、LINE Developersコンソールの［ウェブアプリ設定］>［開発用］>［エンドポイントURL］に設定します。
+
+```text
+https://example.ngrok-free.app/
+```
+
+その後、［開発用］のLIFF URL（`https://miniapp.line.me/{LIFF_ID}`）をLINEアプリで開いて確認します。
+
 ## 実装済み
 
 - `@line/liff` による `liff.init({ liffId })`
